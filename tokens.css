@@ -1,0 +1,87 @@
+/*
+  Paypulse design tokens
+  Hex values sampled from supplied brand-guidelines.png, logo-mark.png,
+  logo-mark-mint.png, and ui-reference.jpg in /public/brand/.
+  Fonts ("Outfit" and "Instrument Serif") are loaded via @fontsource in app/layout.tsx.
+*/
+
+:root {
+  /* Brand colours (sampled from brand-guidelines.png & logo-mark.png) */
+  --pp-blue: #2563eb;          /* primary royal blue (#2563EA / #2563EB) */
+  --pp-blue-deep: #0c279c;     /* deep royal blue from ui-reference onboarding & balance card */
+  --pp-blue-mid: #1e3a9f;      /* mid deep blue stop */
+  --pp-coral: #ff6b6b;         /* secondary accent (#FF6B6B in brand-guidelines) */
+  --pp-coral-ui: #ff6c62;      /* warm coral in ui-reference segmented tabs & More action */
+  --pp-mint: #2dd4a8;          /* signature accent (#2DD4A8 in brand-guidelines / #2DD4A7 mark) */
+  --pp-navy: #0f172a;          /* dark sections, investor room (#0F172A) */
+  --pp-cloud: #f1f4f9;         /* light page background (#F1F4F9 in brand-guidelines) */
+  --pp-cloud-ui: #f0f5fb;      /* mobile screen canvas in ui-reference */
+  --pp-white: #ffffff;
+
+  /* Text */
+  --pp-text: #0f172a;
+  --pp-text-muted: #64748b;
+  --pp-text-on-blue: #ffffff;
+  --pp-text-on-mint: #0f172a;  /* white on mint fails WCAG contrast */
+
+  /* Status */
+  --pp-success: #2dd4a8;
+  --pp-danger: #e5484d;
+  --pp-warning: #f5a524;
+
+  /* Card gradient (VISA card artwork): blue to purple to coral */
+  --pp-card-gradient: linear-gradient(135deg, #2563eb 0%, #7c4dff 50%, #ff6b6b 100%);
+  --pp-balance-gradient: linear-gradient(145deg, #0b2292 0%, #11249a 55%, #1e3a9f 100%);
+  --pp-onboarding-gradient: linear-gradient(180deg, #0c279c 0%, #1633a0 55%, #223b98 100%);
+
+  /* Tints for quick action buttons (sampled from ui-reference.jpg) */
+  --pp-tint-blue: #e0ebff;
+  --pp-tint-slate: #9faec5;
+  --pp-tint-rose: #e4b6b6;
+  --pp-insight-gradient: linear-gradient(135deg, #d4e1ff 0%, #edf3ff 100%);
+
+  /* Type */
+  --pp-font-ui: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* TODO(owner): Swap to licensed "Editor's Note" font file when available */
+  --pp-font-display: "Editor's Note", "Instrument Serif", Georgia, serif;
+
+  /* Radius */
+  --pp-radius-card: 24px;
+  --pp-radius-input: 14px;
+  --pp-radius-pill: 999px;
+
+  /* Shadow */
+  --pp-shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --pp-shadow-float: 0 14px 32px rgba(37, 99, 235, 0.28);
+
+  /* Spacing scale (4px base) */
+  --pp-space-1: 4px;
+  --pp-space-2: 8px;
+  --pp-space-3: 12px;
+  --pp-space-4: 16px;
+  --pp-space-6: 24px;
+  --pp-space-8: 32px;
+  --pp-space-12: 48px;
+}
+
+body {
+  font-family: var(--pp-font-ui);
+  color: var(--pp-text);
+  background: var(--pp-cloud);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brand statement: Editor's Note italic, large and tight */
+.pp-statement {
+  font-family: var(--pp-font-display);
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

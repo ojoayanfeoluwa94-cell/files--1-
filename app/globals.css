@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "../tokens.css";
+
+@theme inline {
+  --color-pp-blue: var(--pp-blue);
+  --color-pp-blue-deep: var(--pp-blue-deep);
+  --color-pp-blue-mid: var(--pp-blue-mid);
+  --color-pp-coral: var(--pp-coral);
+  --color-pp-coral-ui: var(--pp-coral-ui);
+  --color-pp-mint: var(--pp-mint);
+  --color-pp-navy: var(--pp-navy);
+  --color-pp-cloud: var(--pp-cloud);
+  --color-pp-cloud-ui: var(--pp-cloud-ui);
+  --color-pp-text: var(--pp-text);
+  --color-pp-muted: var(--pp-text-muted);
+  --font-sans: var(--pp-font-ui);
+  --font-display: var(--pp-font-display);
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--pp-cloud-ui);
+    color: var(--pp-text);
+    font-family: var(--pp-font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--pp-blue);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes pp-pulse-draw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pp-pulse-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 0;
+  animation: pp-pulse-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-pulse-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
